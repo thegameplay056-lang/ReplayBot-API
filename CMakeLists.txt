@@ -25,4 +25,10 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
+# The API implementation includes its public header from include/.
+# Export the same include directory to downstream consumers.
+target_include_directories(${PROJECT_NAME} PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/include"
+)
+
 setup_geode_mod(${PROJECT_NAME})
