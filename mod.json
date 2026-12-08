@@ -1,0 +1,17 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "win": "*",
+    "mac": "*",
+    "android": "*"
+  },
+  "id": "dyce.replaybot-api",
+  "name": "ReplayBot API",
+  "version": "v0.1.0",
+  "developer": "Dyce Stanley",
+  "description": "Shared recording interfaces and capability reporting for Geometry Dash mods.",
+  "repository": "https://github.com/thegameplay056-lang/ReplayBot-API",
+  "api": {
+    "headers": ["include/*.hpp"]
+  }
+}
