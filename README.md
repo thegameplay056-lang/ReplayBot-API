@@ -2,29 +2,40 @@
 
 A shared recording API for Geometry Dash mods, starting with ReplayBot.
 
-**Status: early scaffold / not yet functional.** This repository is being established as the shared API layer. Video capture, game-audio capture, rolling buffering, and clip export are not implemented yet.
+**Current status: API scaffold only.** Version `v0.1.0` provides public C++ interfaces, event exports, and capability reporting. It does **not** currently capture video or game audio, maintain a rolling buffer, or export clips. Calls that require an unavailable implementation report that the feature is unavailable.
 
-## Goals
+## What is included
 
-- Expose a stable interface for recording capabilities and state.
-- Support video capture and game-audio capture where the platform permits.
-- Maintain a bounded rolling buffer and export the most recent 120 seconds.
-- Keep platform-specific capture implementations behind one API.
-- Report unsupported capabilities explicitly rather than producing incomplete clips.
+- Public header: `include/ReplayBotAPI.hpp`
+- Capture state definitions: idle, starting, recording, stopping, and error
+- Capture configuration, including dimensions, frame rate, and buffer duration
+- Capability reporting for video, game audio, rolling buffering, and clip export
+- Event-exported interfaces for querying capabilities/state and requesting capture control or clip saving
 
-## Planned implementation
+All capabilities currently report as unsupported until platform capture backends are implemented.
 
-1. Public API and capability reporting.
-2. Verified frame capture on each supported platform.
-3. Bounded rolling buffer and encoding.
-4. Synchronized game-audio capture.
-5. Clip export and ReplayBot integration.
-6. CI builds and platform testing.
+## Platform builds
+
+The `v0.1.0` release package contains builds for:
+
+- Windows
+- macOS
+- Android 64-bit
+
+These are build targets, not a claim that recording functionality is implemented or verified on those platforms. The current release is an API foundation only.
+
+## Planned work
+
+1. Implement and verify frame capture on each supported platform.
+2. Add a bounded rolling frame buffer and encoding.
+3. Add synchronized game-audio capture where supported.
+4. Implement clip export.
+5. Integrate and test the completed backend with ReplayBot.
 
 ## Compatibility
 
-The API will target Geode and Geometry Dash on Windows, macOS, and Android as platform backends are implemented and tested. Support will be documented per capability; listing a platform does not mean capture is already supported there.
+The API targets Geometry Dash with Geode. Platform support for actual capture will be documented separately as each backend is implemented and tested.
 
 ## License
 
-License to be selected before the first public release.
+This project is licensed under the [MIT License](LICENSE).
