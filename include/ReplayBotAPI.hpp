@@ -1,11 +1,13 @@
 #pragma once
 
-#include <Geode/loader/Dispatch.hpp>
+#include <Geode/loader/EventExport.hpp>
 
 #include <cstdint>
 #include <string>
 
+#ifdef MY_MOD_ID
 #undef MY_MOD_ID
+#endif
 #define MY_MOD_ID "dyce.replaybot-api"
 
 namespace replaybot::api {
@@ -37,22 +39,14 @@ struct Capabilities {
     std::uint32_t maxFramesPerSecond = 0;
 };
 
-// These functions are exported by dyce.replaybot-api.
-// Until a platform backend is implemented and verified, capability flags
-// remain false and capture requests return an explanatory error.
-inline geode::Result<Capabilities> getCapabilities()
-    GEODE_EVENT_EXPORT(&getCapabilities, ());
-
-inline geode::Result<CaptureState> getState()
-    GEODE_EVENT_EXPORT(&getState, ());
-
-inline geode::Result<void> startCapture(CaptureConfig const& config)
-    GEODE_EVENT_EXPORT(&startCapture, (config));
-
-inline geode::Result<void> stopCapture()
-    GEODE_EVENT_EXPORT(&stopCapture, ());
-
-inline geode::Result<void> saveLastClip(std::string const& outputPath)
-    GEODE_EVENT_EXPORT(&saveLastClip, (outputPath));
+// Geode 6.1 uses the four-argument EventExport declaration form.
+// These wrappers safely report an unavailable API when the mod is not loaded.
+GEODE_EVENT_EXPORT(geode::Result<Capabilities>, getCapabilities, (), ());
+GEODE_EVENT_EXPORT(geode::Result<CaptureState>, getState, (), ());
+GEODE_EVENT_EXPORT(geode::Result<void>, startCapture, (CaptureConfig const& config), (config));
+GEODE_EVENT_EXPORT(geode::Result<void>, stopCapture, (), ());
+GEODE_EVENT_EXPORT(geode::Result<void>, saveLastClip, (std::string const& outputPath), (outputPath));
 
 } // namespace replaybot::api
+
+#undef MY_MOD_ID
