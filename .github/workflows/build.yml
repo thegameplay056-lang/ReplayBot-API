@@ -17,8 +17,8 @@ jobs:
           - name: Windows
             os: windows-latest
             target: Win64
-          - name: macOS
-            os: macos-latest
+          - name: macOS (Intel x86_64)
+            os: macos-15-intel
             target: MacOS
           - name: Android 64-bit
             os: ubuntu-latest
@@ -27,6 +27,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Verify macOS build architecture
+        if: matrix.config.target == 'MacOS'
+        run: |
+          uname -m
+          test "$(uname -m)" = "x86_64"
 
       - name: Build mod
         uses: geode-sdk/build-geode-mod@main
